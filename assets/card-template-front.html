@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- 正面模板：复制后替换 {{占位}} 文案；未提供的联系方式整行删除，不留假占位。
+     画布 96×60mm（含四周 3mm 出血），成品 90×54mm，圆角 R3。 -->
+<html lang="zh-CN" style="width:96mm;height:60mm;">
+<head>
+<meta charset="UTF-8">
+<title>名片正面 90×54mm（含3mm出血 96×60mm）</title>
+<style>
+  @font-face {
+    font-family: "Source Han Sans SC";
+    src: url("https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/infinite-canvas/fonts/v1/source-han-sans-sc-vf/source-han-sans-sc-vf.otf") format("opentype");
+    font-weight: 300 900; font-style: normal;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 96mm; height: 60mm; margin: 0; padding: 0;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: 96mm 60mm; margin: 0; }
+  :root {
+    --ink: #1E2430; --sub: #5C6572; --faint: #9AA5B2;
+    --blue: #5B8DEF; --blue-soft: #B7D2F6;
+  }
+  .card { position: relative; width: 96mm; height: 60mm; border-radius: 3mm; /* 直角改为 0 */ overflow: hidden;
+    background: linear-gradient(135deg, #F7F9FB 0%, #EDF0F4 55%, #E7ECF1 100%);
+    font-family: "Source Han Sans SC", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+    color: var(--ink); }
+  .deco { position: absolute; inset: 0; width: 96mm; height: 60mm; }
+  .brand { position: absolute; left: 8mm; top: 10mm; display: flex; align-items: center; gap: 2.4mm; }
+  .brand-name { font-size: 10px; font-weight: 600; letter-spacing: 0.03em; }
+  .identity { position: absolute; left: 8mm; top: 19mm; }
+  .name { font-size: 25px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.1; }
+  .role { margin-top: 2.2mm; font-size: 10.5px; letter-spacing: 0.04em; color: var(--sub); }
+  .contact { position: absolute; left: 8mm; right: 8mm; top: 34mm; }
+  .item { display: flex; align-items: baseline; padding: 1.3mm 0; }
+  .label { width: 7mm; flex: 0 0 7mm; font-size: 8px; font-weight: 500; letter-spacing: 0.1em; color: var(--faint); }
+  .value { font-size: 10.5px; letter-spacing: 0.02em; color: var(--sub); }
+</style>
+</head>
+<body>
+  <main class="card" data-canvas-root>
+    <svg class="deco" viewBox="0 0 96 60" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#5B8DEF"/><stop offset="1" stop-color="#B7D2F6"/>
+        </linearGradient>
+      </defs>
+      <circle cx="86" cy="8" r="16" fill="none" stroke="url(#gBlue)" stroke-width="0.35" opacity="0.55"/>
+      <circle cx="86" cy="8" r="11" fill="none" stroke="url(#gBlue)" stroke-width="0.25" opacity="0.35"/>
+      <line x1="74" y1="20" x2="96" y2="20" stroke="#C9D6EA" stroke-width="0.2" opacity="0.6"/>
+      <polyline points="62,58 72,50 84,54 92,46" fill="none" stroke="url(#gBlue)" stroke-width="0.3" opacity="0.45"/>
+      <g fill="#9CC2F5" opacity="0.5">
+        <circle cx="78" cy="30" r="0.45"/><circle cx="82" cy="30" r="0.45"/><circle cx="86" cy="30" r="0.45"/>
+        <circle cx="78" cy="34" r="0.45"/><circle cx="82" cy="34" r="0.45"/><circle cx="86" cy="34" r="0.45"/>
+      </g>
+    </svg>
+
+    <div class="brand">
+      <svg width="7mm" height="7mm" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="url(#gBlue)" stroke-width="1.4"/>
+        <path d="M12 5 L18.19 15.5 H5.81 Z" fill="none" stroke="#5B8DEF" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="12" cy="12" r="1.6" fill="#5B8DEF"/>
+      </svg>
+      <div class="brand-name">{{公司全称}}</div>
+    </div>
+
+    <div class="identity">
+      <div class="name">{{姓名}}</div>
+      <div class="role">{{岗位中文}}<span style="margin:0 1.4mm;">/</span>{{岗位英文}}</div>
+    </div>
+
+    <div class="contact">
+      <div class="item"><span class="label">电话</span><span class="value">{{电话}}</span></div>
+      <!-- 仅在用户提供时保留：
+      <div class="item"><span class="label">邮箱</span><span class="value">{{邮箱}}</span></div>
+      <div class="item"><span class="label">网址</span><span class="value">{{网址}}</span></div>
+      -->
+    </div>
+  </main>
+</body>
+</html>
